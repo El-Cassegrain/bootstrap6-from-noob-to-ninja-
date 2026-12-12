@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kitchen sink — BS6FNTN</title>
+  <meta name="description" content="Page de contrôle technique : build Vite, Sass, PostCSS et JS de Bootstrap 6.0.0-alpha.2.">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <script type="module" src="/src/js/main.js"></script>
+</head>
+<body>
+
+  <!-- Page de contrôle technique (phase 0) : pas une page du tutoriel. -->
+  <header class="ks-header py-9">
+    <div class="container">
+      <p class="mb-2 font-monospace">BS6FNTN · phase 0</p>
+      <h1 class="mb-0">Kitchen sink Bootstrap 6.0.0-alpha.2</h1>
+    </div>
+  </header>
+
+  <main class="container py-9">
+
+    <!-- 1. Grille et classes responsive en préfixe -->
+    <section class="mb-12" aria-labelledby="ks-grid" data-fntn-reveal>
+      <h2 id="ks-grid">Grille</h2>
+      <p>Classes responsive en préfixe : <code>md:col-6</code>, <code>lg:col-4</code>. Breakpoints : <code>lg</code> = 1024px, <code>xl</code> = 1280px, <code>2xl</code> = 1536px.</p>
+      <div class="row g-5">
+        <div class="col-12 md:col-6 lg:col-4"><div class="p-5 border rounded-3">col-12 md:col-6 lg:col-4</div></div>
+        <div class="col-12 md:col-6 lg:col-4"><div class="p-5 border rounded-3">col-12 md:col-6 lg:col-4</div></div>
+        <div class="col-12 md:col-12 lg:col-4"><div class="p-5 border rounded-3">col-12 lg:col-4</div></div>
+      </div>
+      <p class="mt-5 mb-0">
+        <span class="d-inline md:d-none">Écran &lt; 768px (<code>md:d-none</code>)</span>
+        <span class="d-none md:d-inline">Écran ≥ 768px (<code>d-none md:d-inline</code>)</span>
+      </p>
+    </section>
+
+    <!-- 2. Boutons : variante (.btn-solid, .btn-outline…) + couleur (.theme-*) -->
+    <section class="mb-12" aria-labelledby="ks-buttons" data-fntn-reveal>
+      <h2 id="ks-buttons">Boutons <code>.theme-*</code></h2>
+      <div class="d-flex flex-wrap gap-3 mb-5">
+        <button type="button" class="btn-solid theme-primary">primary</button>
+        <button type="button" class="btn-solid theme-accent">accent</button>
+        <button type="button" class="btn-solid theme-secondary">secondary</button>
+        <button type="button" class="btn-solid theme-success">success</button>
+        <button type="button" class="btn-solid theme-danger">danger</button>
+        <button type="button" class="btn-solid theme-warning">warning</button>
+        <button type="button" class="btn-solid theme-info">info</button>
+        <button type="button" class="btn-solid theme-inverse">inverse</button>
+      </div>
+      <div class="d-flex flex-wrap gap-3">
+        <button type="button" class="btn-outline theme-primary">btn-outline</button>
+        <button type="button" class="btn-subtle theme-primary">btn-subtle</button>
+        <button type="button" class="btn-text theme-primary">btn-text</button>
+        <button type="button" class="btn-styled theme-primary">btn-styled</button>
+        <button type="button" class="btn-solid theme-primary btn-sm">btn-sm</button>
+        <button type="button" class="btn-solid theme-primary btn-lg">btn-lg</button>
+      </div>
+    </section>
+
+    <!-- 3. Composants natifs + JS -->
+    <section class="mb-12" aria-labelledby="ks-js" data-fntn-reveal>
+      <h2 id="ks-js">Composants JS</h2>
+      <div class="d-flex flex-wrap gap-3 align-items-start">
+
+        <!-- Dialog (ex-Modal) : élément natif <dialog> -->
+        <button type="button" class="btn-solid theme-primary" data-bs-toggle="dialog" data-bs-target="#ksDialog">
+          Ouvrir le Dialog
+        </button>
+
+        <!-- Drawer (ex-Offcanvas) : lui aussi un <dialog> -->
+        <button type="button" class="btn-outline theme-primary" data-bs-toggle="drawer" data-bs-target="#ksDrawer" aria-controls="ksDrawer">
+          Ouvrir le Drawer
+        </button>
+
+        <!-- Menu (ex-Dropdown) : positionné par Floating UI -->
+        <div>
+          <button type="button" class="btn-subtle theme-secondary" data-bs-toggle="menu" aria-expanded="false">
+            Ouvrir le Menu
+          </button>
+          <div class="menu">
+            <h3 class="menu-header">Chapitres</h3>
+            <a class="menu-item" href="#ks-grid">Grille</a>
+            <a class="menu-item" href="#ks-buttons">Boutons</a>
+            <hr class="menu-divider">
+            <a class="menu-item" href="#ks-accordion">Accordéon</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Accordéon sur <details>/<summary> : aucun JS, exclusivité via name -->
+    <section aria-labelledby="ks-accordion" data-fntn-reveal>
+      <h2 id="ks-accordion">Accordéon</h2>
+      <div class="accordion">
+        <details class="accordion-item" name="ksAccordion" open>
+          <summary class="accordion-header">
+            Pourquoi &lt;details&gt; ?
+            <svg class="accordion-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 5 6 6 6-6"/></svg>
+          </summary>
+          <div class="accordion-body">Le navigateur gère l'ouverture et la fermeture : plus besoin du JS Collapse.</div>
+        </details>
+        <details class="accordion-item" name="ksAccordion">
+          <summary class="accordion-header">
+            Et l'exclusivité ?
+            <svg class="accordion-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 5 6 6 6-6"/></svg>
+          </summary>
+          <div class="accordion-body">Les <code>&lt;details&gt;</code> qui partagent le même attribut <code>name</code> se ferment mutuellement (remplace <code>data-bs-parent</code>).</div>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <!-- Dialog -->
+  <dialog class="dialog" id="ksDialog" aria-labelledby="ksDialogLabel">
+    <div class="dialog-header">
+      <h2 class="dialog-title" id="ksDialogLabel">Dialog natif</h2>
+      <button type="button" class="btn-close" data-bs-dismiss="dialog" aria-label="Fermer"></button>
+    </div>
+    <div class="dialog-body">
+      <p class="mb-0">Un vrai <code>&lt;dialog&gt;</code> : focus piégé, touche Échap et backdrop gérés par le navigateur.</p>
+    </div>
+    <div class="dialog-footer">
+      <button type="button" class="btn-solid theme-secondary" data-bs-dismiss="dialog">Fermer</button>
+      <button type="button" class="btn-solid theme-primary" data-bs-dismiss="dialog">OK</button>
+    </div>
+  </dialog>
+
+  <!-- Drawer -->
+  <dialog class="drawer drawer-start" id="ksDrawer" aria-labelledby="ksDrawerLabel">
+    <div class="drawer-header">
+      <h2 class="drawer-title" id="ksDrawerLabel">Drawer</h2>
+      <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="Fermer"></button>
+    </div>
+    <div class="drawer-body">
+      <p>Le Drawer remplace l'Offcanvas de Bootstrap 5. Il sert aussi de nav mobile.</p>
+    </div>
+  </dialog>
+
+</body>
+</html>

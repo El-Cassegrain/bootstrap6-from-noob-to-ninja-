@@ -1,0 +1,20 @@
+// =============================================================================
+// main.scss — point d'entrée unique des styles BS6FNTN
+//
+// RÈGLE : Bootstrap est configuré ICI et nulle part ailleurs.
+// `@use … with (…)` ne s'applique qu'au PREMIER chargement d'un module Sass :
+// un second `@use "bootstrap/scss/bootstrap" with (…)` ailleurs serait une erreur.
+// Les autres partiels font un simple `@use "bootstrap/scss/bootstrap" as bs;`.
+//
+// Ordre des cascade layers (déclaré par Bootstrap dans scss/_root.scss) :
+//   colors, config, root, reboot, layout, content, forms, components,
+//   custom, helpers, utilities
+// → nos surcharges vont dans `@layer custom` : elles battent les composants,
+//   mais les utilitaires (.mt-3, .md:d-none…) gardent le dernier mot. Pas de !important.
+// =============================================================================
+
+// Phase 0 : Bootstrap par défaut. La config de la charte (couleurs oklch,
+// typo…) arrive en phase 2 via `with (...)`.
+@use "bootstrap/scss/bootstrap";
+
+@use "custom";

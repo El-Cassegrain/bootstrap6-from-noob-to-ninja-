@@ -1,0 +1,20 @@
+// =============================================================================
+// _custom.scss — surcharges BS6FNTN, toutes dans la layer `custom`
+//
+// Phase 0 : socle minimal. Les tokens complets (--fntn-*) arrivent en phase 2
+// dans _tokens.scss. On déclare déjà deux tokens pour vérifier au build que
+// PostCSS ne les renomme PAS en --bs-fntn-* (voir scripts/check-css.mjs).
+// =============================================================================
+
+@layer custom {
+  :root {
+    --fntn-ink: #0b1020;   // Ink — commun à toute la famille FNTN
+    --fntn-paper: #f4f3ef; // Paper — fond clair commun
+  }
+
+  // Bandeau d'en-tête du kitchen sink (provisoire, remplacé en phase 3)
+  .ks-header {
+    color: var(--fntn-paper);
+    background-color: var(--fntn-ink);
+  }
+}

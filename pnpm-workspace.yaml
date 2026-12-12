@@ -1,0 +1,4 @@
+# Scripts d'installation des dépendances (pnpm 10+ les bloque par défaut)
+# @parcel/watcher (optionnel, via sass) : binaire précompilé, script inutile.
+allowBuilds:
+  '@parcel/watcher': false
