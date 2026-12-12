@@ -10,9 +10,9 @@ Validation d'Etienne entre chaque phase.
 - [x] Contrôle du CSS compilé (`pnpm check:css`) et test des composants dans le navigateur
 
 ## Phase 1 — Audit (lecture seule)
-- [ ] Ancien tuto : chapitres/leçons, démos, assets, ce qui est obsolète en BS6
-- [ ] WPFNTN-V4 : composants, tokens, structure des pages, commentaires WP/ACF
-- [ ] Tableau chapitre → garder / réécrire / supprimer / nouveau.
+- [x] Ancien tuto : chapitres/leçons, démos, assets, ce qui est obsolète en BS6
+- [x] WPFNTN-V4 : composants, tokens, structure des pages, commentaires WP/ACF
+- [x] Tableau chapitre (voir `AUDIT.md`) → garder / réécrire / supprimer / nouveau.
       Base : **même découpage que le tuto BS5**, chaque chapitre adapté à BS6.
       Nouveaux chapitres seulement si BS6 n'a pas d'équivalent dans l'ancien tuto.
 
