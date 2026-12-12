@@ -64,6 +64,12 @@ Sources : doc v6 (getbootstrap.com/docs/6.0, guide de migration) et code de `nod
   Chaque couleur a `base, fg, fg-emphasis, bg, bg-subtle, bg-muted, border, focus-ring, contrast`.
   *Source : scss/_theme.scss.*
 
+- Opacité des fonds : `.bg-opacity-10` à `.bg-opacity-100`, **par pas de 10**. Les `.bg-opacity-25`
+  et `.bg-opacity-75` de BS5 n'existent plus (→ `-20`/`-30`, `-70`/`-80`). *Source : CSS compilé.*
+- États en préfixe : `hover:link-10…100`, `hover:underline-opacity-*` et `hover:underline-offset-*` existent.
+  En revanche **`hover:opacity-50` est absent** du CSS compilé, alors que le guide de migration présente
+  `.opacity-50-hover` → `.hover:opacity-50`. La doc et l'alpha 2 ne concordent pas. *Source : CSS compilé.*
+
 ## Composants
 
 - Modal → **Dialog** : `<dialog class="dialog">`, `data-bs-toggle="dialog"`, `data-bs-dismiss="dialog"`.

@@ -40,7 +40,8 @@ Public : **des débutants qui découvrent Bootstrap directement avec la dernièr
 - **Cascade layers** (déclarées par Bootstrap) :
   `colors, config, root, reboot, layout, content, forms, components, custom, helpers, utilities`.
   Nos surcharges vont dans `@layer custom { … }`. Pas de `!important`.
-- **Classes responsive en préfixe** : `md:d-none`, `lg:col-6`, `hover:opacity-50`.
+- **Classes responsive en préfixe** : `md:d-none`, `lg:col-6`, `hover:link-50`.
+  ⚠ `hover:opacity-50`, cité par le guide de migration, n'existe pas dans le CSS compilé de l'alpha 2.
   CSS : `.md\:d-block`. JS : `CSS.escape()`. Breakpoints : sm 576, md 768, **lg 1024**, **xl 1280**, **2xl 1536**.
 - **Espacements** : nouvelle échelle 0–12 (`3` = .5rem, `5` = 1rem, `9` = 2rem, `12` = 3rem).
   Un `p-3` de BS5 (1rem) devient `p-5` en BS6.
