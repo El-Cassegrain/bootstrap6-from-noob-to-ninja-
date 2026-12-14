@@ -1,36 +1,65 @@
 # PLAN — BS6FNTN
 
-Validation d'Etienne entre chaque phase.
+Même technique que la version Bootstrap 5 : **d'abord le cours (théorie), ensuite les chapitres (TP)**,
+que les étudiants font dans l'ordre, l'un après l'autre. Validation d'Etienne entre chaque phase.
 
-## Phase 0 — Mise en place
-- [x] `CLAUDE.md` et `PLAN.md`
-- [x] `pnpm init`, Vite multi-pages, sass-embedded + PostCSS, Bootstrap 6.0.0-alpha.2, GSAP
-- [x] `.gitignore`, `README.md`, `MIGRATION-NOTES.md`, `git init` + premier commit
-- [x] `kitchen-sink.html` : grille, boutons `.theme-*`, Dialog, Drawer, Menu, Accordion
-- [x] Contrôle du CSS compilé (`pnpm check:css`) et test des composants dans le navigateur
+## Structure cible
 
-## Phase 1 — Audit (lecture seule)
-- [x] Ancien tuto : chapitres/leçons, démos, assets, ce qui est obsolète en BS6
-- [x] WPFNTN-V4 : composants, tokens, structure des pages, commentaires WP/ACF
-- [x] Tableau chapitre (voir `AUDIT.md`) → garder / réécrire / supprimer / nouveau.
-      Base : **même découpage que le tuto BS5**, chaque chapitre adapté à BS6.
-      Nouveaux chapitres seulement si BS6 n'a pas d'équivalent dans l'ancien tuto.
+```
+bootstrap6-from-noob-to-ninja-/
+├─ README.md                  ← programme complet (même format que le README BS5)
+├─ index.html                 ← accueil de la formation + sommaire (site Vite, charte BS6FNTN)
+├─ cours/                     ← PARTIE 1 : le cours, pages HTML dans la charte BS6FNTN
+│  ├─ 01-introduction.html        Bootstrap, ses versions, ce qui change en v6
+│  ├─ 02-couleurs-typographie.html
+│  ├─ 03-boutons.html
+│  ├─ 04-classes-utiles.html      espacements (nouvelle échelle 0–12), bordures, display
+│  ├─ 05-containers.html          containers + container queries
+│  └─ 06-grille.html              grille 12 colonnes, classes en préfixe, gap
+├─ chapitres/                 ← PARTIE 2 : les TP, HORS build Vite, ouverts avec Live Server
+│  ├─ Chapitre-1_Importez-Bootstrap/
+│  ├─ Chapitre-2_Simple-navbar/
+│  ├─ Chapitre-3_Utiliser-icones/
+│  ├─ Chapitre-4_Hero-Section-Responsive/
+│  ├─ Chapitre-5_Dialog-Engage/
+│  ├─ Chapitre-6_Grid-Responsive-Cards/
+│  ├─ Chapitre-6_Final/           corrigé du chapitre 6
+│  └─ Chapitre-7_Theming-with-Sass/   seul chapitre avec pnpm (Sass + PostCSS)
+├─ styleguide.html, kitchen-sink.html   ← outils internes
+└─ scripts/sync-chapitres.mjs   ← recopie dist/ de Bootstrap dans chaque chapitre
+```
 
-## Phase 2 — Charte et design system
+Chaque dossier de chapitre (comme en BS5) :
+`index.html` (point de départ = solution du chapitre précédent) · `consignes.md` ·
+`resultat-attendu_*.png/gif` · `assets/css/bootstrap.min.css` · `assets/js/bootstrap.bundle.min.js` · `assets/img/`.
+
+## Phase 0 — Mise en place ✅
+## Phase 1 — Audit ✅ (voir `AUDIT.md`, + audit complémentaire du cours en phase 3)
+
+## Phase 2 — Charte et design system (pour le site du cours)
 - [ ] `src/scss/_tokens.scss` (tokens `--fntn-*`) + config Bootstrap dans `main.scss` (`@use … with`)
-- [ ] Couleurs en `oklch()`, contrôle des contrastes AA clair/sombre
-- [ ] `styleguide.html` : couleurs (clair/sombre), typo, composants de la charte
+- [ ] Couleurs en `oklch()`, contrastes AA clair/sombre
+- [ ] `styleguide.html`
+- [ ] Gabarits : accueil/sommaire, page de cours (avec navigation précédent/suivant)
 
-## Phase 3 — Gabarits
-- [ ] Accueil (présentation de la formation)
-- [ ] Sommaire des chapitres
-- [ ] Gabarit de leçon
-- [ ] Fiche mémo « Migrer de BS5 à BS6 »
-- [ ] Mobile-first, nav mobile en bas d'écran
+## Phase 3 — Partie 1 : le cours
+- [ ] Audit de l'ancien cours `../Bootstrap/bs-from-noob-to-ninja-old/bs-from-noob-to-ninja/Chapitre-1-Cours`
+- [ ] 6 pages de cours, même ordre et même esprit, réécrites pour BS6
+- [ ] Chaque notion : explication, exemple de code + rendu live, encart « Si vous venez de BS5 »
+- [ ] Fin de cours : lien vers le chapitre 1
 
-## Phase 4 — Contenu
-- [ ] Migrer / réécrire les chapitres un par un selon le tableau de la phase 1
-- [ ] Chaque leçon : objectif, explication, démo live, encart BS5 → BS6, exercice
+## Phase 4 — Partie 2 : les chapitres (dans l'ordre, chaque solution = départ du suivant)
+- [ ] `scripts/sync-chapitres.mjs` + commande `pnpm sync:chapitres`
+- [ ] Chapitre 1 → **validation d'Etienne** (il fixe le modèle des suivants)
+- [ ] Chapitres 2 et 3
+- [ ] Chapitres 4 et 5
+- [ ] Chapitre 6 + `Chapitre-6_Final`
+- [ ] Chapitre 7 (theming Sass : l'étudiant applique la charte BS6FNTN à son projet)
+- [ ] Captures « résultat attendu » (Playwright, mobile + desktop)
 
-## Phase 5 — Passerelle WordPress (à rediscuter)
-- [ ] Gabarit de l'exercice final (CPT `galerie`, taxonomie `portfolio_category`, champs ACF de WPFNTN v4)
+## Phase 5 — Livraison
+- [ ] README programme (format BS5), liens doc v6
+- [ ] Zip étudiant (`chapitres/` seul) + vérification de chaque chapitre ouvert seul avec Live Server
+
+## Phase 6 — Passerelle WordPress (à rediscuter)
+- [ ] Exercice final : thème WP (CPT `galerie`, taxonomie `portfolio_category`, champs ACF de WPFNTN v4)
